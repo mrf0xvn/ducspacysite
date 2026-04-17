@@ -1,0 +1,138 @@
+/* ===================================================================
+   DUC SPACY — Animations CSS
+   Scroll reveals, hover effects, transitions
+   =================================================================== */
+
+/* ===================================================================
+   1. Scroll Reveal Animations
+   =================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger children */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.stagger.revealed > *:nth-child(1) { transition-delay: 0.1s; }
+.stagger.revealed > *:nth-child(2) { transition-delay: 0.2s; }
+.stagger.revealed > *:nth-child(3) { transition-delay: 0.3s; }
+.stagger.revealed > *:nth-child(4) { transition-delay: 0.4s; }
+
+.stagger.revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================================================================
+   2. Counter Animation
+   =================================================================== */
+.counter-animated {
+  transition: opacity 0.3s ease;
+}
+
+/* ===================================================================
+   3. Floating button animations
+   =================================================================== */
+@keyframes float-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-animation {
+  animation: float-bounce 3s ease-in-out infinite;
+}
+
+/* ===================================================================
+   4. Loading / Skeleton
+   =================================================================== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ===================================================================
+   5. Image overlay on hover 
+   =================================================================== */
+.image-hover-zoom {
+  overflow: hidden;
+}
+
+.image-hover-zoom img {
+  transition: transform var(--transition-slow);
+}
+
+.image-hover-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* ===================================================================
+   6. Reduce motion preference
+   =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+}
