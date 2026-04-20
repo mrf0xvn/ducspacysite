@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ducspacy.com/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
+
+# Disallow admin or private paths
+Disallow: /assets/images/products/hero-slide-*
